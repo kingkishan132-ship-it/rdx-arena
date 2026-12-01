@@ -1411,3 +1411,29 @@ button:focus-visible, input:focus-visible {
     transform: scale(1) rotate(0);
   }
 }
+/* BOMB EXPLOSION ANIMATION */
+
+.tile-bomb {
+  display: inline-block;
+  font-size: 25px;
+  animation: bombBurst .55s ease-out both;
+  filter: drop-shadow(0 0 10px #ef4444);
+}
+
+@keyframes bombBurst {
+  0% {
+    transform: scale(0) rotate(-45deg);
+    opacity: 0;
+  }
+  45% {
+    transform: scale(1.5) rotate(20deg);
+    opacity: 1;
+  }
+  70% {
+    transform: scale(.85) rotate(-10deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+}

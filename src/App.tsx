@@ -284,56 +284,56 @@ function App() {
         </button>
       </nav>
 
-      
-{selectedGame && (
-  <div
-    className="modal-backdrop"
-    onClick={() => setSelectedGame(null)}
-  >
-    <section
-      className="game-modal"
-      onClick={(e) => e.stopPropagation()}
-    >
-      {selectedGame.name === 'Memory Matrix' ? (
-        <MemoryMatrix
-          onClose={() => setSelectedGame(null)}
-        />
-      ) : (
-        <>
-          <button
-            className="modal-close"
-            onClick={() => setSelectedGame(null)}
-            aria-label="Close"
+    
+      {selectedGame && (
+        <div
+          className="modal-backdrop"
+          onClick={() => setSelectedGame(null)}
+        >
+          <section
+            className="game-modal"
+            onClick={(e) => e.stopPropagation()}
           >
-            <X size={20} />
-          </button>
+            {selectedGame.name === 'Memory Matrix' ? (
+              <MemoryMatrix
+                onClose={() => setSelectedGame(null)}
+              />
+            ) : (
+              <>
+                <button
+                  className="modal-close"
+                  onClick={() => setSelectedGame(null)}
+                  aria-label="Close"
+                >
+                  <X size={20} />
+                </button>
 
-          <div className={`modal-game-art art-${selectedGame.color}`}>
-            {selectedGame.icon}
-          </div>
+                <div className={`modal-game-art art-${selectedGame.color}`}>
+                  {selectedGame.icon}
+                </div>
 
-          <div className="eyebrow">
-            {selectedGame.category} · {selectedGame.level}
-          </div>
+                <div className="eyebrow">
+                  {selectedGame.category} · {selectedGame.level}
+                </div>
 
-          <h2>{selectedGame.name}</h2>
-          <p>{selectedGame.description}</p>
+                <h2>{selectedGame.name}</h2>
+                <p>{selectedGame.description}</p>
 
-          <div className="modal-note">
-            This game is not playable yet. It will be developed in a later step.
-          </div>
+                <div className="modal-note">
+                  This game is not playable yet. It will be developed in a later step.
+                </div>
 
-          <button
-            className="primary-button"
-            onClick={() => setSelectedGame(null)
-          >
-            Back to arena
-          </button>
-        </>
+                <button
+                  className="primary-button"
+                  onClick={() => setSelectedGame(null)}
+                >
+                  Back to arena
+                </button>
+              </>
+            )}
+          </section>
+        </div>
       )}
-    </section>
-  </div>
-)}
 
 function PageHeading({ eyebrow, title, description }: { eyebrow: string; title: string; description: string }) {
   return <section className="page-heading"><div className="eyebrow">{eyebrow}</div><h1>{title}</h1><p>{description}</p></section>

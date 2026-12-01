@@ -136,8 +136,12 @@ setRoundGrade(0)
 setRoundGrade((previous) => previous + 10)
 
       if (nextFound.length === pattern.length) {
-        setPhase('round-complete')
-      }
+  setBankedCoins((previous) => previous + roundCoins + 10)
+  setBankedGrade((previous) => previous + roundGrade + 10)
+  setRoundCoins(0)
+  setRoundGrade(0)
+  setPhase('round-complete')
+}
     } else {
   setRoundCoins(0)
   setRoundGrade(0)

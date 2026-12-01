@@ -237,7 +237,8 @@ setRoundGrade((previous) => previous + 10)
                 isWrong ? 'tile-wrong' : '',
               ].join(' ')}
             >
-              {isFound && <CheckCircle2 size={19} />}
+              {isFound && <span className="tile-brain">🧠</span>}
+{isWrong && <span className="tile-bomb">💥</span>}
               {phase === 'memorize' && isTarget && <span>✦</span>}
             </button>
           )

@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import {
   X,
   RotateCcw,
-  CheckCircle2,
 } from 'lucide-react'
 
 type GamePhase =

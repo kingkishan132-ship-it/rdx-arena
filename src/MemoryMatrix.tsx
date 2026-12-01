@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import {
-  Heart,
   X,
   RotateCcw,
   CheckCircle2,

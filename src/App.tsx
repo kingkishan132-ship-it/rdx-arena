@@ -325,7 +325,7 @@ function App() {
 
           <button
             className="primary-button"
-            onClick={() => setSelectedGame(null)}
+            onClick={() => setSelectedGame(null)
           >
             Back to arena
           </button>

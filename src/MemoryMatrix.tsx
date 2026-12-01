@@ -149,6 +149,7 @@ setRoundGrade((previous) => previous + 10)
     )
   }, 450)
 }
+ } 
 
   const progress = pattern.length
     ? (found.length / pattern.length) * 100
@@ -198,20 +199,10 @@ setRoundGrade((previous) => previous + 10)
       </div>
 
       <div className="memory-lives">
-        <span>Remaining lives</span>
-
-        <div>
-          {[0, 1, 2].map((life) => (
-            <Heart
-              key={life}
-              size={19}
-              fill={life < lives ? '#f05275' : 'transparent'}
-              color={life < lives ? '#f05275' : '#777'}
-            />
-          ))}
-        </div>
-      </div>
-
+  <span>Banked: 🪙 {bankedCoins}</span>
+  <span>At risk: 🪙 {roundCoins}</span>
+  <span>Grade: {bankedGrade + roundGrade}</span>
+</div>
       <div className="memory-progress">
         <div style={{ width: `${progress}%` }} />
       </div>
@@ -290,8 +281,8 @@ setRoundGrade((previous) => previous + 10)
         <p>1. Watch the highlighted tiles for 2 seconds.</p>
         <p>2. Select the same tiles after they disappear.</p>
         <p>3. Each correct tile earns 10 points.</p>
-        <p>4. Wrong tiles cost one life.</p>
-        <p>5. Every new round adds another tile.</p>
+        <p>4. Wrong tile loses all unbanked coins and grade points.</p>
+<p>5. Completing a round secures its rewards.</p>
         <p>6. You have 20 seconds per round.</p>
       </div>
 

@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react'
 import {
   Heart,
@@ -36,7 +35,10 @@ export default function MemoryMatrix({
   const [found, setFound] = useState<number[]>([])
   const [selected, setSelected] = useState<number[]>([])
   const [score, setScore] = useState(0)
-  const [lives, setLives] = useState(3)
+  const [bankedCoins, setBankedCoins] = useState(0)
+const [bankedGrade, setBankedGrade] = useState(0)
+const [roundCoins, setRoundCoins] = useState(0)
+const [roundGrade, setRoundGrade] = useState(0)
   const [timeLeft, setTimeLeft] = useState(20)
 
   const [bestScore, setBestScore] = useState(() => {
@@ -58,7 +60,10 @@ export default function MemoryMatrix({
 
   const startGame = () => {
     setScore(0)
-    setLives(3)
+    setBankedCoins(0)
+setBankedGrade(0)
+setRoundCoins(0)
+setRoundGrade(0)
     startRound(1)
   }
 
@@ -127,28 +132,23 @@ export default function MemoryMatrix({
     if (pattern.includes(index)) {
       const nextFound = [...found, index]
       setFound(nextFound)
-      setScore((previous) => previous + 10)
+      setRoundCoins((previous) => previous + 10)
+setRoundGrade((previous) => previous + 10)
 
       if (nextFound.length === pattern.length) {
         setPhase('round-complete')
       }
     } else {
-      setLives((previous) => {
-        if (previous <= 1) {
-          setPhase('finished')
-          return 0
-        }
+  setRoundCoins(0)
+  setRoundGrade(0)
+  setPhase('finished')
 
-        return previous - 1
-      })
-
-      window.setTimeout(() => {
-        setSelected((previous) =>
-          previous.filter((tile) => tile !== index)
-        )
-      }, 450)
-    }
-  }
+  window.setTimeout(() => {
+    setSelected((previous) =>
+      previous.filter((tile) => tile !== index)
+    )
+  }, 450)
+}
 
   const progress = pattern.length
     ? (found.length / pattern.length) * 100

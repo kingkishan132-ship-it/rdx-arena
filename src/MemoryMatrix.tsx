@@ -138,7 +138,6 @@ setScore((previous) => previous + 10)
   setBankedGrade((previous) => previous + roundGrade + 10)
   setRoundCoins(0)
   setRoundGrade(0)
-setScore((previous) => previous - roundGrade)
   setPhase('round-complete')
 }
     } else {

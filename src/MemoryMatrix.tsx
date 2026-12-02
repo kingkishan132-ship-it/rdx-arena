@@ -29,6 +29,7 @@ export default function MemoryMatrix({
 }) {
   const [phase, setPhase] = useState<GamePhase>('ready')
   const [round, setRound] = useState(1)
+const [completedRounds, setCompletedRounds] = useState(0)
   const [pattern, setPattern] = useState<number[]>([])
   const [found, setFound] = useState<number[]>([])
   const [selected, setSelected] = useState<number[]>([])
@@ -58,6 +59,7 @@ const [roundGrade, setRoundGrade] = useState(0)
 
   const startGame = () => {
     setScore(0)
+setCompletedRounds(0)
     setBankedCoins(0)
 setBankedGrade(0)
 setRoundCoins(0)

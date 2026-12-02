@@ -10,6 +10,7 @@ type GamePhase =
   | 'play'
   | 'round-complete'
   | 'finished'
+  | 'complete'
 
 function createPattern(count: number): number[] {
   const tiles = Array.from({ length: 25 }, (_, i) => i)
@@ -95,14 +96,18 @@ setRoundGrade(0)
   }, [phase])
 
   useEffect(() => {
-    if (phase !== 'round-complete') return
+  if (phase !== 'round-complete') return
 
-    const timeout = window.setTimeout(() => {
+  const timeout = window.setTimeout(() => {
+    if (completedRounds >= 7) {
+      setPhase('complete')
+    } else {
       startRound(round + 1)
-    }, 900)
+    }
+  }, 900)
 
-    return () => window.clearTimeout(timeout)
-  }, [phase, round])
+  return () => window.clearTimeout(timeout)
+}, [phase, round, completedRounds])
 
   useEffect(() => {
     if (phase !== 'finished') return

@@ -140,6 +140,7 @@ setScore((previous) => previous + 10)
   setBankedGrade((previous) => previous + roundGrade + 10)
   setRoundCoins(0)
   setRoundGrade(0)
+setCompletedRounds((previous) => previous + 1)
   setPhase('round-complete')
 }
     } else {
@@ -155,9 +156,7 @@ setScore((previous) => previous + 10)
 }
  } 
 
-  const progress = pattern.length
-    ? (found.length / pattern.length) * 100
-    : 0
+  const progress = Math.min((completedRounds / 7) * 100, 100)
 
   return (
     <div className="memory-game">

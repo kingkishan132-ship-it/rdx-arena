@@ -52,6 +52,10 @@ button, input {
 button {
   cursor: pointer;
 }
+button {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
 
 button:focus-visible, input:focus-visible {
   outline: 2px solid var(--accent);
@@ -960,7 +964,7 @@ button:focus-visible, input:focus-visible {
   place-items: center;
   padding: 18px;
   background: #050914c9;
-  backdrop-filter: blur(8px);
+  backdrop-filter: none;
 }
 
 .modal-close {

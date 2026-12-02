@@ -1,0 +1,30 @@
+import {$,wait,rnd,shuffle} from "../util.js";
+import {burst,shake} from "../fx.js";
+
+const BANK={
+ word:{title:"Unscramble the word",make(){const words=["PLANET","GARDEN","PUZZLE","MEMORY","REACTOR","ORBIT","SIGNAL","VECTOR","FOCUS","MATRIX"];const w=words[rnd(0,words.length-1)];return {q:"Unscramble: "+shuffle([...w]).join(""),a:w,opts:shuffle([w,...shuffle(words.filter(x=>x!==w)).slice(0,3)])}}},
+ pattern:{title:"Find the missing number",make(){const a=rnd(2,12),d=rnd(2,8),n=rnd(3,6),ans=a+d*n;return {q:`${a}, ${a+d}, ${a+2*d}, ?, ${a+4*d}`,a:String(ans),opts:shuffle([String(ans),String(ans+d),String(ans-1),String(ans+2)])}}},
+ sequence:{title:"Complete the sequence",make(){const a=rnd(1,8),m=rnd(2,4),v=[a];for(let i=1;i<4;i++)v.push(v[i-1]*m);return {q:`Remember: ${v.slice(0,3).join(" · ")} · ?`,a:String(v[3]),opts:shuffle([String(v[3]),String(v[3]+m),String(v[3]-1),String(v[3]*m)])}}},
+ logic:{title:"Logic Breaker",make(){const a=rnd(2,9),b=rnd(2,9);return {q:`If ${a} workers make ${a*2} units in 2 hours, how many units do ${b} workers make in 2 hours?`,a:String(b*2),opts:shuffle([String(b*2),String(b),String(b*4),String(a+b)])}}},
+ nexus:{title:"Number Nexus",make(){const a=rnd(40,200),p=[10,20,25,50][rnd(0,3)],ans=a*p/100;return {q:`${p}% of ${a} = ?`,a:String(ans),opts:shuffle([String(ans),String(ans+p),String(Math.round(ans*1.5)),String(a-p)])}}},
+ reflex:{title:"Reflex Reactor",make(){const a=rnd(10,99);return {q:`Tap the matching signal: ${a}`,a:String(a),opts:shuffle([String(a),String((a+1)%100),String((a+7)%100),String((a+13)%100)])}}},
+ cipher:{title:"Cipher Quest",make(){const w=["CAT","SUN","MAP","BOX","KEY","RED"][rnd(0,5)],shift=1,enc=[...w].map(c=>String.fromCharCode(65+(c.charCodeAt(0)-65+shift)%26)).join("");return {q:`Decode (each letter shifted +1): ${enc}`,a:w,opts:shuffle([w,"DOG","SKY","PEN"].filter((x,i,a)=>a.indexOf(x)===i).concat(["FOX","BAT"]).slice(0,4))}}},
+ vault:{title:"Memory Vault",make(){const seq=Array.from({length:4},()=>rnd(1,9)).join("");return {q:`Recall this code: ${seq}`,a:seq,opts:shuffle([seq,seq.split("").reverse().join(""),String(+seq+1),seq.slice(1)+seq[0]])}}},
+ strategy:{title:"Strategy Grid",make(){const a=rnd(3,9),b=rnd(2,6);return {q:`You have ${a} moves. Each move gains ${b} points. Total?`,a:String(a*b),opts:shuffle([String(a*b),String(a+b),String(a*b+b),String(a*b-1)])}}},
+ architect:{title:"Mind Architect",make(){const a=rnd(2,8);return {q:`Solve: (${a} × 3) + ${a} = ?`,a:String(a*4),opts:shuffle([String(a*4),String(a*3),String(a+3),String(a*5)])}}},
+ quantum:{title:"Quantum Sequence",make(){const a=rnd(2,7);return {q:`Sequence rule ×2 +1: ${a}, ${a*2+1}, ${(a*2+1)*2+1}, ?`,a:String((((a*2+1)*2+1)*2+1)),opts:shuffle([String((((a*2+1)*2+1)*2+1)),String(a*8),String(a*4+1),String(a*6+3)])}}},
+ tactical:{title:"Tactical Arena",make(){const a=rnd(3,10),b=rnd(2,5);return {q:`Choose the best resource plan: ${a} units, spend ${b} each turn for 2 turns. Remaining?`,a:String(a-2*b),opts:shuffle([String(a-2*b),String(a-b),String(a+b),String(a-2)])}}},
+ precision:{title:"Precision Protocol",make(){const a=rnd(11,99),b=rnd(11,99);return {q:`Which number is larger: ${a} or ${b}?`,a:String(Math.max(a,b)),opts:shuffle([String(Math.max(a,b)),String(Math.min(a,b)),String(a+b),String(Math.abs(a-b))])}}},
+ neural:{title:"Neural Matrix",make(){const a=rnd(1,9),b=rnd(1,9);return {q:`Remember pair ${a} : ${b}. What is their sum?`,a:String(a+b),opts:shuffle([String(a+b),String(a*b),String(Math.abs(a-b)),String(a+b+1)])}}},
+ elite:{title:"Elite Trials",make(){const a=rnd(5,15),b=rnd(2,9);return {q:`Elite test: (${a} + ${b}) × 2 = ?`,a:String((a+b)*2),opts:shuffle([String((a+b)*2),String(a+b*2),String(a*b),String((a+b)*2+2)])}}}
+};
+export function createChallenge(id,stage){const cfg=BANK[id];return {play(root){return new Promise(resolve=>{
+ const D=40,goal=10;let score=0,correct=0,answered=0,streak=0,locked=false,answer="",start=Date.now(),ended=false;
+ root.innerHTML=`<div class="gm"><div class="gstats"><div><span>SCORE</span><b id="cs">0</b></div><div><span>STREAK</span><b id="ck">0</b></div><div><span>ROUNDS</span><b id="cr">0/${goal}</b></div><div><span>TIME</span><b id="ct">${D}</b></div></div><div class="gbar"><i id="cp" style="width:100%"></i></div><div class="qcard"><div class="eb">${cfg.title.toUpperCase()}</div><div class="qt" id="cq"></div></div><div class="opts" id="co"></div><p class="gmsg" id="cm">Answer ${goal} challenges before time runs out.</p></div>`;
+ const set=(id,v)=>{const e=$("#"+id,root);if(e)e.textContent=v};
+ function ask(){if(ended||!root.isConnected)return;const q=cfg.make();answer=String(q.a);locked=false;set("cq",q.q);$("#co",root).innerHTML=q.opts.map(v=>`<button data-v="${v}">${v}</button>`).join("");set("cr",`${answered}/${goal}`)}
+ $("#co",root).onclick=async e=>{const b=e.target.closest("button");if(!b||locked||ended)return;locked=true;answered++;const good=b.dataset.v===answer;if(good){correct++;streak++;score+=10+Math.min(streak,5)*2;b.classList.add("good");const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top,12,120,80,4)}else{streak=0;b.classList.add("bad");[...$("#co",root).children].find(x=>x.dataset.v===answer)?.classList.add("good");shake($("#co",root))}set("cs",score);set("ck",streak);set("cr",`${answered}/${goal}`);await wait(350);if(answered>=goal)finish("Challenge complete");else ask()};
+ const iv=setInterval(()=>{if(!root.isConnected){ended=true;clearInterval(iv);return}const left=Math.max(0,D-(Date.now()-start)/1000);set("ct",Math.ceil(left));$("#cp",root).style.width=left/D*100+"%";if(left<=0)finish("Time up")},100);
+ function finish(label){if(ended)return;ended=true;clearInterval(iv);const acc=answered?Math.round(correct/answered*100):0;set("cm",label);wait(350).then(()=>resolve({score,accuracy:acc,duration:Math.round((Date.now()-start)/1000),coins:correct*(stage===1?4:stage===2?6:8),xp:10+correct*(stage===1?3:stage===2?5:7)+(acc>=90?10:0),result:label,breakdown:[`${correct} correct out of ${answered} challenges`,`Best streak: ${streak}`,`Stage ${stage} virtual coin reward`,`Score is based on correct answers and streaks`]}))}
+ ask();
+})}}}

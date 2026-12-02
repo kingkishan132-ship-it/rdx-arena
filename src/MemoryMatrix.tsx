@@ -251,11 +251,18 @@ setCompletedRounds((previous) => previous + 1)
                 phase === 'memorize' && isTarget ? 'tile-preview' : '',
                 isFound ? 'tile-correct' : '',
                 isWrong ? 'tile-wrong' : '',
+                isFound || isWrong ? 'tile-open' : '',
               ].join(' ')}
-            >
-              {isFound && <span className="tile-brain">🧠</span>}
-{isWrong && <span className="tile-bomb">💥</span>}
-              {phase === 'memorize' && isTarget && <span>✦</span>}
+                >
+              <span className="memory-tile-inner">
+                <span className="memory-tile-face memory-tile-front">
+                  {phase === 'memorize' && isTarget ? '✦' : ''}
+                </span>
+
+                <span className="memory-tile-face memory-tile-back">
+                  {isFound ? '🧠' : isWrong ? '💥' : ''}
+                </span>
+              </span>
             </button>
           )
         })}

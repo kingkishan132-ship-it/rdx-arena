@@ -206,9 +206,20 @@ setCompletedRounds((previous) => previous + 1)
   <span>At risk: 🪙 {roundCoins}</span>
   <span>Grade: {bankedGrade + roundGrade}</span>
 </div>
-      <div className="memory-progress">
-        <div style={{ width: `${progress}%` }} />
-      </div>
+      <div className="progress-header">
+  <span>ARENA PROGRESS</span>
+  <strong>{completedRounds}/7 ROUNDS</strong>
+  <span>{Math.round(progress)}%</span>
+</div>
+
+<div className="memory-progress">
+  <div
+    className="memory-progress-fill"
+    style={{ width: `${progress}%` }}
+  >
+    <span className="progress-head" />
+  </div>
+</div>
 
       <div className="memory-message">
         {phase === 'ready' && 'Ready to test your memory?'}

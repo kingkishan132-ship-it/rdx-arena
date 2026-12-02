@@ -1524,3 +1524,58 @@ button:focus-visible, input:focus-visible {
     border-radius: 18px;
   }
 }
+/* MEMORY MATRIX 3D TILES */
+
+.memory-tile {
+  padding: 0;
+  perspective: 600px;
+  background: transparent;
+  border: 0;
+  overflow: visible;
+}
+
+.memory-tile-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform .55s cubic-bezier(.3,1.2,.5,1);
+}
+
+.memory-tile.tile-open .memory-tile-inner {
+  transform: rotateY(180deg);
+}
+
+.memory-tile-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.memory-tile-front {
+  background: linear-gradient(160deg,#222c42,#1a2236);
+  border: 1px solid #2c3956;
+  color: white;
+  font-size: 25px;
+}
+
+.memory-tile.tile-preview .memory-tile-front {
+  background: linear-gradient(135deg,#8b5cf6,#4f6dff);
+  border-color: #a7b2ff;
+  box-shadow: 0 0 24px #786eff99;
+}
+
+.memory-tile-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(145deg,#1fd8a4,#4f8cff);
+  font-size: 27px;
+}
+
+.memory-tile.tile-wrong .memory-tile-back {
+  background: linear-gradient(145deg,#3a0f18,#8f1c2c);
+}

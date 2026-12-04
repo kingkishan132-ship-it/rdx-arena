@@ -1,0 +1,12 @@
+import {$,wait,rnd} from "../util.js";import {burst,shake} from "../fx.js";
+export const play=root=>new Promise(res=>{
+const R=5;let round=0,wins=0,heap=0,busy=false,pts=0,mv=0,good=0;const t0=Date.now();
+root.innerHTML=`<div class="gm"><div class="gstats"><div><span>ROUND</span><b id="r">1/${R}</b></div><div><span>WINS</span><b id="w">0</b></div><div><span>SCORE</span><b id="s">0</b></div></div><div class="gbar"><i id="pg"></i></div><p class="gmsg" id="m"></p><div class="sticks" id="st"></div><div class="opts" id="o"><button data-n="1">Take 1</button><button data-n="2">Take 2</button><button data-n="3">Take 3</button></div></div>`;
+const set=(i,v)=>{const e=$("#"+i,root);if(e)e.textContent=v},draw=()=>{$("#st",root).innerHTML=Array.from({length:heap},(_,i)=>`<i style="--i:${i}"></i>`).join("")};
+function start(){let h;do h=rnd(17,25);while(h%4===1);heap=h;busy=false;set("r",`${round+1}/${R}`);set("m",`${heap} sticks. Taking the LAST stick loses. You move first.`);draw()}
+async function end(win){busy=true;if(win){wins++;pts+=60;const r=$("#st",root).getBoundingClientRect();burst(r.left+r.width/2,r.top,50,150,150,6)}else shake(root);
+set("m",win?"You win this round!":"You took the last stick. Round lost.");set("w",wins);set("s",pts);await wait(1200);if(!root.isConnected)return;round++;$("#pg",root).style.width=round/R*100+"%";round>=R?finish():start()}
+$("#o",root).onclick=async e=>{const b=e.target.closest("button");if(!b||busy)return;const n=+b.dataset.n;if(n>heap)return;mv++;heap-=n;if(heap%4===1){good++;pts+=5}set("s",pts);draw();if(heap===0)return end(false);
+busy=true;set("m","Opponent is thinking...");await wait(750);if(!root.isConnected)return;let t=(heap-1)%4;if(t===0||Math.random()<.15)t=rnd(1,3);t=Math.min(t,heap);heap-=t;draw();if(heap===0)return end(true);busy=false;set("m",`${heap} sticks left. Your move.`)};
+function finish(){const accuracy=mv?Math.round(good/mv*100):0;res({score:pts,accuracy,duration:Math.round((Date.now()-t0)/1000),coins:Math.round(pts/6),xp:20+wins*15+Math.round(accuracy/4),result:wins>=3?"Strategy master":"Outplayed",breakdown:[`${wins} of ${R} rounds won`,`${good} of ${mv} moves left a winning count`,"Hint: try to leave 1, 5, 9, 13, 17 or 21 sticks"]})}
+start()});
